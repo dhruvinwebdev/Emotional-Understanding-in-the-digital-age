@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emotional Understanding in the Digital Age</title>
+    <script src="https://unpkg.com/survey-core/survey.core.min.js"></script>
+    <link href="https://unpkg.com/survey-core/defaultV2.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .survey-container {
+            width: 100%;
+            max-width: 600px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .survey-header {
+            background: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .survey-header h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .survey-header p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .survey-content {
+            padding: 30px;
+        }
+        
+        .survey-question {
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        .survey-question label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #2c3e50;
+            font-size: 1.1rem;
+        }
+        
+        .survey-question .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .survey-question input[type="radio"] {
+            margin-right: 10px;
+        }
+        
+        .survey-question label.option-label {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .survey-question label.option-label:hover {
+            border-color: #667eea;
+            background: #f8f9fa;
+        }
+        
+        .survey-question label.option-label input[type="radio"] {
+            width: 18px;
+            height: 18px;
+        }
+        
+        .survey-question label.option-label span {
+            flex-grow: 1;
+            margin-left: 10px;
+        }
+        
+        .survey-button {
+            background: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 20px;
+        }
+        
+        .survey-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .survey-button:active {
+            transform: translateY(0);
+        }
+        
+        .survey-footer {
+            background: #f8f9fa;
+            padding: 15px 20px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #6c757d;
+            border-top: 1px solid #eee;
+        }
+        
+        .survey-progress {
+            width: 100%;
+            height: 8px;
+            background: #f1f1f1;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .survey-header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .survey-content {
+                padding: 20px;
+            }
+            
+            .survey-question label {
+                font-size: 1rem;
+            }
+            
+            .survey-question label.option-label {
+                padding: 10px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="survey-container">
+        <div class="survey-header">
+            <h1>Emotional Understanding in the Digital Age</h1>
+            <p>This survey explores how individuals prefer to understand and process their emotions in different everyday situations.</p>
+        </div>
+        
+        <div class="survey-content">
+            <div class="survey-progress"></div>
+            <div id="surveyContainer"></div>
+        </div>
+        
+        <div class="survey-footer">
+            <p>There are no right or wrong answers—only personal preferences.</p>
+        </div>
+    </div>
+
+    <script>
+        const surveyJson = {
+            "pages": [
+                {
+                    "name": "page1",
+                    "elements": [
+                        {
+                            "type": "html",
+                            "name": "intro",
+                            "html": "<h2>Survey Questions</h2><p>Please select the option that best represents your preference for each situation.</p>"
+                        },
+                        {
+                            "type": "radiogroup",
+                            "name": "q1",
+                            "title": "1. You are feeling emotionally unsettled late at night and want to understand what you’re feeling before sleeping. What would you turn to first?",
+                            "choices": [
+                                "A digital tool or AI-based chat",
+                                "A close friend or family member",
+                                "Personal reflection (journaling, thinking)",
+                                "I would wait until later"
+                            ]
+                        },
+                        {
+                            "type": "radiogroup",
+                            "name": "q2",
+                            "title": "2. You feel stressed before an important exam or deadline and don’t want to disturb anyone. What would you prefer?",
+                            "choices": [
+                                "An AI or digital assistant",
+                                "Talking to a person",
+                                "Keeping it to myself"
+                            ]
+                        },
+                        {
+                            "type": "radiogroup",
+                            "name": "q3",
+                            "title": "3. You notice recurring emotional patterns (stress, anxiety, demotivation) and want to understand them over time. What would you rely on?",
+                            "choices": [
+                                "A tool that tracks and analyzes emotions",
+                                "Occasional conversations with people",
+                                "Self-reflection without tools"
+                            ]
+                        },
+                        {
+                            "type": "radiogroup",
+                            "name": "q4",
+                            "title": "4. You feel embarrassed sharing a particular emotion because you fear judgment. What feels safest?",
+                            "choices": [
+                                "An anonymous AI conversation",
+                                "A trusted human",
+                                "Not sharing it"
+                            ]
+                        },
+                        {
+                            "type": "radiogroup",
+                            "name": "q5",
+                            "title": "5. You are unsure whether your emotional reaction to a situation is normal. Where would you seek clarity first?",
+                            "choices": [
+                                "A digital/AI-based explanation",
+                                "Asking someone your age",
+                                "Ignoring it"
+                            ]
+                        },
+                        {
+                            "type": "radiogroup",
+                            "name": "q6",
+                            "title": "6. You want emotional clarity quickly, not a long conversation. What matters most?",
+                            "choices": [
+                                "Immediate availability",
+                                "Emotional warmth",
+                                "Time to think alone"
+                            ]
+                        },
+                        {
+                            "type": "radiogroup",
+                            "name": "q7",
+                            "title": "7. You only have 10 minutes to process your feelings before moving on. What would you choose?",
+                            "choices": [
+                                "An AI or digital chat",
+                                "A short human conversation",
+                                "Music or distraction"
+                            ]
+                        },
+                        {
+                            "type": "radiogroup",
+                            "name": "q8",
+                            "title": "8. You want structured questions that help you break down your emotions logically. Who do you think does this better?",
+                            "choices": [
+                                "AI or digital tools",
+                                "Humans",
+                                "Myself"
+                            ]
+                        },
+                        {
+                            "type": "radiogroup",
+                            "name": "q9",
+                            "title": "9. You want full control over the conversation, including when to pause or stop. What do you prefer?",
+                            "choices": [
+                                "AI or digital interaction",
+                                "Human interaction",
+                                "Writing privately"
+                            ]
+                        },
+                        {
+                            "type": "radiogroup",
+                            "name": "q10",
+                            "title": "10. You are questioning something personal (identity, self-worth, future goals) but aren’t ready to say it out loud. What would you turn to first?",
+                            "choices": [
+                                "An AI or anonymous platform",
+                                "A trusted person",
+                                "Keeping it private"
+                            ]
+                        },
+                        {
+                            "type": "radiogroup",
+                            "name": "q11",
+                            "title": "11. You want feedback that feels neutral and unbiased. Who do you trust more for that?",
+                            "choices": [
+                                "AI or digital systems",
+                                "Humans",
+                                "Neither"
+                            ]
+                        },
+                        {
+                            "type": "radiogroup",
+                            "name": "q12",
+                            "title": "12. You worry that a human might misunderstand or overreact to your emotions. What would you choose instead?",
+                            "choices": [
+                                "AI or digital support",
+                                "Another human",
+                                "Avoid discussing it"
+                            ]
+                        },
+                        {
+                            "type": "radiogroup",
+                            "name": "q13",
+                            "title": "13. You want to revisit past emotional discussions to see how your thinking has changed. What would help most?",
+                            "choices": [
+                                "Stored digital conversations",
+                                "Memory-based human conversations",
+                                "Personal notes"
+                            ]
+                        },
+                        {
+                            "type": "radiogroup",
+                            "name": "q14",
+                            "title": "14. You feel mentally drained but still want to reflect at your own pace without pressure to respond. What would you prefer?",
+                            "choices": [
+                                "AI or digital reflection",
+                                "Talking to someone",
+                                "Resting without reflection"
+                            ]
+                        },
+                        {
+                            "type": "radiogroup",
+                            "name": "q15",
+                            "title": "15. You want emotional support that adapts to your responses without social pressure. What would you choose?",
+                            "choices": [
+                                "AI or digital assistance",
+                                "Human support",
+                                "Self-reflection"
+                            ]
+                        },
+                        {
+                            "type": "radiogroup",
+                            "name": "q16",
+                            "title": "16. Which do you think is better for understanding emotions rather than emotional comfort?",
+                            "choices": [
+                                "AI or digital tools",
+                                "Humans",
+                                "Both equally"
+                            ]
+                        },
+                        {
+                            "type": "radiogroup",
+                            "name": "q17",
+                            "title": "17. Do you believe emotional understanding always requires a human presence?",
+                            "choices": [
+                                "Yes",
+                                "Sometimes",
+                                "No"
+                            ]
+                        },
+                        {
+                            "type": "radiogroup",
+                            "name": "q18",
+                            "title": "18. If both were available, which would you approach first when confused about your emotions?",
+                            "choices": [
+                                "AI or digital tools",
+                                "A human",
+                                "It depends on the situation"
+                            ]
+                        },
+                        {
+                            "type": "radiogroup",
+                            "name": "q19",
+                            "title": "19. Which option feels easier to open up to honestly?",
+                            "choices": [
+                                "AI or anonymous platforms",
+                                "Humans",
+                                "Neither"
+                            ]
+                        },
+                        {
+                            "type": "radiogroup",
+                            "name": "q20",
+                            "title": "20. Which approach do you think works best overall?",
+                            "choices": [
+                                "AI first, humans later",
+                                "Humans first, AI later",
+                                "Only humans",
+                                "Only AI"
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "showProgressBar": "top",
+            "progressBarType": "questions",
+            "showTitle": false,
+            "showPageNumbers": false,
+            "showPageTitles": false,
+            "width": "100%",
+            "widthMode": "responsive",
+            "maxWidth": "600px"
+        };
+
+        const survey = new Survey.Model(surveyJson);
+        survey.render("surveyContainer");
+    </script>
+</body>
+</html>
